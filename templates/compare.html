@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1 class="font-display italic text-3xl font-bold text-navy mb-4">Compare products</h1>
+<div class="overflow-x-auto"><table class="bg-white border w-full text-sm"><tr class="bg-slate-100"><th class="p-2 text-left">Spec</th>{% for p in items %}<th class="p-2 text-left">{{p.name}}</th>{% endfor %}</tr>
+{% for l,a in [('Grade','grade'),('Size','size'),('Thickness','thickness'),('Weight','weight'),('Stock','stock')] %}<tr class="border-t"><td class="p-2 font-medium">{{l}}</td>{% for p in items %}<td class="p-2">{{p[a]}}</td>{% endfor %}</tr>{% endfor %}</table></div>{% endblock %}

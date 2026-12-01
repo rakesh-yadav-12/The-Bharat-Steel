@@ -1,0 +1,7 @@
+flask
+flask-login
+pymongo
+mongomock
+reportlab
+gunicorn
+segno

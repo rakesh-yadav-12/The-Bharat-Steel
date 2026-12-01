@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<form method="post" class="max-w-sm mx-auto bg-white border rounded-lg p-6 space-y-3 text-sm">
+<h1 class="font-display italic text-3xl font-bold text-navy">{{ {'login':'Log in','register':'Create account','verify':'Verify your email'}[mode] }}</h1>
+{% if mode=='register' %}<input name="name" required placeholder="Full name" class="w-full border rounded px-3 py-2"><input name="phone" required placeholder="Phone" class="w-full border rounded px-3 py-2">{% endif %}
+{% if mode!='verify' %}<input name="email" type="email" required placeholder="Email" class="w-full border rounded px-3 py-2"><input name="pw" type="password" required placeholder="Password (8+ characters)" class="w-full border rounded px-3 py-2">
+{% else %}<p class="text-steel">Enter the 6-digit code sent to your email.</p><input name="otp" required maxlength="6" inputmode="numeric" class="w-full border rounded px-3 py-2 tracking-widest">{% endif %}
+<button class="btn w-full bg-ember text-white rounded py-2 font-semibold">{{ {'login':'Log in','register':'Send verification code','verify':'Verify and continue'}[mode] }}</button></form>{% endblock %}
