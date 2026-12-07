@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block title %}{{p.name}} | The Bharat Steel{% endblock %}{% block body %}
-<div class="grid md:grid-cols-2 gap-5 md:gap-8"><div class="card rounded-lg overflow-hidden bg-slate-100"><img src="{{ p.image or url_for('static',filename='products/'+p.cat+'.svg') }}" onerror="this.onerror=null;this.src='{{ url_for('static',filename='products/generic.svg') }}'" alt="{{p.name}}" class="img w-full h-72 object-cover"></div>
+<div class="grid md:grid-cols-2 gap-5 md:gap-8"><div class="rounded-lg overflow-hidden border bg-white self-start"><img src="{{ p.image or url_for('static',filename='products/'+p.cat+'.svg') }}" onerror="this.onerror=null;this.src='{{ url_for('static',filename='products/generic.svg') }}'" alt="{{p.name}}" class="w-full aspect-[25/16] object-contain bg-white"></div>
 <div class="rv"><h1 class="font-display italic text-4xl font-bold text-navy">{{p.name}}</h1>
 <p class="text-sm mt-1 {{'text-green-700' if p.stock>0 else 'text-red-700'}}">{{'Available' if p.stock>0 else 'Currently out of stock. Send an enquiry for lead time.'}}</p>
 <table class="mt-4 text-sm w-full bg-white border">{% for l,v in [('Category',p.category),('Grade',p.grade),('Size',p.size),('Thickness',p.thickness),('Weight',p.weight)] %}<tr class="row border-b"><td class="p-2 font-medium w-1/3">{{l}}</td><td class="p-2">{{v}}</td></tr>{% endfor %}</table>
