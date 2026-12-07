@@ -90,6 +90,16 @@ html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}body{overflo
 .wstarbtn{cursor:pointer;background:none;border:0;line-height:0}.wstarbtn:disabled{cursor:default}.wstar{fill:none;transition:fill .3s,transform .35s cubic-bezier(.4,1.8,.6,1),stroke .3s;transform:scale(1)}
 .wstar.on{fill:#FFB800;transform:scale(1.22)}
 @media(prefers-reduced-motion:reduce){ #welcome,#wcard,#wlogowrap{transition:none!important;animation:none!important;opacity:1!important;transform:none!important} }
+/* Hover enquiry panel with wave */
+.enq{position:absolute;left:0;right:0;bottom:0;z-index:3;transform:translateY(102%);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s;pointer-events:none}
+.card:hover .enq,.card:focus-within .enq{transform:none;opacity:1;pointer-events:auto}
+.enq .wv{display:block;position:relative;height:22px;overflow:hidden}
+.enq .wv svg{position:absolute;left:0;bottom:-1px;width:200%;height:100%;animation:enqwave 5s linear infinite}
+.enq .wv svg.b{animation-duration:7s;animation-direction:reverse}
+@keyframes enqwave{to{transform:translateX(-50%)}}
+.enq .bar{background:#12343b;padding:0 12px 12px}
+@media(hover:none){.enq{transform:none;opacity:1;pointer-events:auto}.enq .wv{display:none}.enq .bar{padding:8px;background:linear-gradient(0deg,#12343bf2,#12343bcc)}}
+@media(prefers-reduced-motion:reduce){.enq .wv svg{animation:none}.enq{transition:none}}
 </style></head>
 <body class="font-sans text-slate-800 bg-[#F5FBF6]">
 {% macro rsum(cls='') %}<div class="rsum inline-flex flex-col items-center {{cls}}" data-rsum>
