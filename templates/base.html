@@ -107,6 +107,23 @@ html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}body{overflo
 .ebtn svg{transition:transform .25s}.ebtn:hover svg{transform:translateX(4px)}
 @media(hover:none){.card:hover .cbody,.card:focus-within .cbody{filter:none;opacity:1}.enq{inset:auto 8px 8px auto;display:block;background:none!important;backdrop-filter:none!important}.enq .pop{transform:none;opacity:1}.enq .pop:before,.enq .pop:after{display:none}.ebtn{font-size:.8rem;padding:.45rem .9rem}}
 @media(prefers-reduced-motion:reduce){.enq .pop,.card .cbody{transition:none}.enq .pop:before,.enq .pop:after{animation:none!important}}
+/* Close (X) button on product page */
+.xbtn{opacity:0;transform:translateY(-10px) scale(.85);animation:xbin .45s .15s cubic-bezier(.2,.8,.2,1) forwards;transition:background .25s ease,box-shadow .25s ease,transform .25s ease}
+@keyframes xbin{to{opacity:1;transform:none}}
+.xbtn svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.xbtn:hover{background:#FF6A00;box-shadow:0 10px 22px -6px #FF6A00aa;transform:translateY(-2px) scale(1.06)}
+.xbtn:hover svg{transform:rotate(90deg)}
+.xbtn:active{transform:translateY(0) scale(.94)}
+.xbtn:focus-visible{outline:2px solid #8FD694;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.xbtn{animation:none;opacity:1;transform:none}.xbtn,.xbtn svg{transition:none}}
+/* Product page: compact image frame + spec rows */
+.pimg{transition:box-shadow .35s ease,border-color .35s ease}
+.pimg-i{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pimg:hover{border-color:#8FD694;box-shadow:0 14px 30px -14px #3FA65466}
+.pimg:hover .pimg-i{transform:scale(1.045)}
+.specrow{transition:background .2s ease}
+.specrow:hover{background:#EAF7EC!important}
+@media(prefers-reduced-motion:reduce){.pimg,.pimg-i,.specrow{transition:none}}
 </style></head>
 <body class="font-sans text-slate-800 bg-[#F5FBF6]">
 {% macro rsum(cls='') %}<div class="rsum inline-flex flex-col items-center {{cls}}" data-rsum>
