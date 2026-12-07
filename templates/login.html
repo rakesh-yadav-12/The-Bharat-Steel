@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="box" style="max-width:360px;margin:auto">
+  <h3>Admin Login</h3>
+  <p><input name="username" placeholder="Username" style="width:100%" required></p>
+  <p><input type="password" name="password" placeholder="Password" style="width:100%" required></p>
+  <button type="submit">Login</button>
+</form>
+{% endblock %}
