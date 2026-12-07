@@ -237,7 +237,36 @@ def seed():
         if not db.categories.find_one({"slug": slug(cat)}): db.categories.insert_one(dict(name=cat, slug=slug(cat)))
         db.products.insert_one(dict(name=n, category=cat, cat=slug(cat), grade=g, size=s, thickness=t, weight=w, stock=100.0, unit="MT"))
     db.users.insert_one(dict(name="Admin", email="admin@bharatsteel.in", pw=generate_password_hash("admin12345"), role="admin", verified=True))
+
+def seed_more():
+    rows = [
+        ("MS ERW Pipes", "Steel Pipes", "IS 1239 / IS 3589", '1/2"-8"', "2-8 mm", "1.2-28 kg/m", "MT"),
+        ("GI Pipes", "Steel Pipes", "IS 1239 Part 1", '1/2"-6"', "2-6 mm", "1.2-20 kg/m", "MT"),
+        ("GP Pipes", "Steel Pipes", "IS 4736", '1/2"-6"', "1.6-5 mm", "1-16 kg/m", "MT"),
+        ("Seamless Pipes", "Steel Pipes", "IS 1978 / API 5L", '1/2"-24"', "3-40 mm", "1.5-250 kg/m", "MT"),
+        ("Spiral Welded Pipes", "Steel Pipes", "IS 3589", "200-3000 mm", "4-20 mm", "20-800 kg/m", "MT"),
+        ("Fire Fighting Pipes", "Steel Pipes", "IS 3589 / IS 1239 Sch 40", '1/2"-12"', "2.5-10 mm", "1.2-60 kg/m", "MT"),
+
+        ("Grooved Elbows", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.4-15 kg", "PCS"),
+        ("Grooved Tees", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.5-18 kg", "PCS"),
+        ("Grooved Couplings", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.3-10 kg", "PCS"),
+        ("Grooved Flanges", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.5-12 kg", "PCS"),
+        ("Grooved Reducers", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.4-14 kg", "PCS"),
+        ("Other Fire Fighting Fittings", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.3-15 kg", "PCS"),
+
+        ("Round Hollow Sections", "Hollow Sections", "IS 4923", "15-508 mm OD", "2-12 mm", "0.6-120 kg/m", "MT"),
+        ("Square Hollow Sections", "Hollow Sections", "IS 4923", "20x20-300x300 mm", "2-12 mm", "1.1-100 kg/m", "MT"),
+        ("Rectangular Hollow Sections", "Hollow Sections", "IS 4923", "40x20-400x200 mm", "2-12 mm", "1.3-110 kg/m", "MT"),
+
+        ("MS Flats", "Structural Steel", "IS 2062", "20x5-200x25 mm", "5-25 mm", "0.8-39 kg/m", "MT"),
+        ("Other Structural Products", "Structural Steel", "IS 2062", "As per drawing", "-", "-", "MT"),
+    ]
+    for n, cat, g, s, t, w, u in rows:
+        if db.products.find_one({"name": n}): continue
+        if not db.categories.find_one({"slug": slug(cat)}): db.categories.insert_one(dict(name=cat, slug=slug(cat)))
+        db.products.insert_one(dict(name=n, category=cat, cat=slug(cat), grade=g, size=s, thickness=t, weight=w, stock=100.0, unit=u))
 seed()
+seed_more()
 if __name__ == "__main__":
     import socket
     port = int(os.getenv("PORT", "5000"))
