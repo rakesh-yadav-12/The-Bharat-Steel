@@ -19,9 +19,9 @@ for n, cat, img, g, s, t, w, u in CATALOG:
     if not db.categories.find_one({"slug": slug(cat)}):
         db.categories.insert_one(dict(name=cat, slug=slug(cat)))
     if not db.products.find_one({"name": n}):
-        db.products.insert_one(dict(name=n, category=cat, cat=slug(cat), image="/static/products/%s.svg" % img, grade=g, size=s, thickness=t, weight=w, stock=100.0, unit=u))
+        db.products.insert_one(dict(name=n, category=cat, cat=slug(cat), image="/static/products/photos/%s.jpg" % img, grade=g, size=s, thickness=t, weight=w, stock=100.0, unit=u))
     else:
-        db.products.update_one({"name": n}, {"$set": {"image": "/static/products/%s.svg" % img}})
+        db.products.update_one({"name": n}, {"$set": {"image": "/static/products/photos/%s.jpg" % img}})
 
 print(f"Removed {deleted_products.deleted_count} old product(s) and {deleted_categories.deleted_count} old categor(y/ies).")
 print(f"Catalog now has {db.products.count_documents({})} product(s) across {db.categories.count_documents({})} categories.")

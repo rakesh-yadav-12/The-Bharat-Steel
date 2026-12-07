@@ -260,7 +260,7 @@ def seed():
     for n, cat, img, g, s, t, w, u in CATALOG:
         if db.products.find_one({"name": n}): continue
         if not db.categories.find_one({"slug": slug(cat)}): db.categories.insert_one(dict(name=cat, slug=slug(cat)))
-        db.products.insert_one(dict(name=n, category=cat, cat=slug(cat), image="/static/products/%s.svg" % img, grade=g, size=s, thickness=t, weight=w, stock=100.0, unit=u))
+        db.products.insert_one(dict(name=n, category=cat, cat=slug(cat), image="/static/products/photos/%s.jpg" % img, grade=g, size=s, thickness=t, weight=w, stock=100.0, unit=u))
     if not db.users.count_documents({}):
         db.users.insert_one(dict(name="Admin", email="admin@bharatsteel.in", pw=generate_password_hash("admin12345"), role="admin", verified=True))
 seed()
