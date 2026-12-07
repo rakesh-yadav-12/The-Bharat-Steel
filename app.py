@@ -228,45 +228,42 @@ def admin_status(kind, i):
     if kind in ("orders", "enquiries"): db[kind].update_one({"_id": oid(i)}, {"$set": {"status": request.form["status"]}})
     return redirect(url_for("admin_list", kind=kind))
 
+CATALOG = [
+    ("MS ERW Pipes", "Steel Pipes", "ms-erw-pipes", "IS 1239 / IS 3589", '1/2"-8"', "2-8 mm", "1.2-28 kg/m", "MT"),
+    ("GI Pipes", "Steel Pipes", "gi-pipes", "IS 1239 Part 1", '1/2"-6"', "2-6 mm", "1.2-20 kg/m", "MT"),
+    ("GP Pipes", "Steel Pipes", "gp-pipes", "IS 4736", '1/2"-6"', "1.6-5 mm", "1-16 kg/m", "MT"),
+    ("Seamless Pipes", "Steel Pipes", "seamless-pipes", "IS 1978 / API 5L", '1/2"-24"', "3-40 mm", "1.5-250 kg/m", "MT"),
+    ("Spiral Welded Pipes", "Steel Pipes", "spiral-welded-pipes", "IS 3589", "200-3000 mm", "4-20 mm", "20-800 kg/m", "MT"),
+    ("Fire Fighting Pipes", "Steel Pipes", "fire-fighting-pipes", "IS 3589 / IS 1239 Sch 40", '1/2"-12"', "2.5-10 mm", "1.2-60 kg/m", "MT"),
+
+    ("Elbows", "Fire Fighting Fittings", "elbows", "UL/FM Ductile Iron", '1"-12"', "-", "0.4-15 kg", "PCS"),
+    ("Tees", "Fire Fighting Fittings", "tees", "UL/FM Ductile Iron", '1"-12"', "-", "0.5-18 kg", "PCS"),
+    ("Couplings", "Fire Fighting Fittings", "couplings", "UL/FM Ductile Iron", '1"-12"', "-", "0.3-10 kg", "PCS"),
+    ("Flanges", "Fire Fighting Fittings", "flanges", "UL/FM Ductile Iron", '1"-12"', "-", "0.5-12 kg", "PCS"),
+    ("Reducers", "Fire Fighting Fittings", "reducers", "UL/FM Ductile Iron", '1"-12"', "-", "0.4-14 kg", "PCS"),
+    ("Other relevant fittings", "Fire Fighting Fittings", "other-relevant-fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.3-15 kg", "PCS"),
+
+    ("Round", "Hollow Sections", "round", "IS 4923", "15-508 mm OD", "2-12 mm", "0.6-120 kg/m", "MT"),
+    ("Square", "Hollow Sections", "square", "IS 4923", "20x20-300x300 mm", "2-12 mm", "1.1-100 kg/m", "MT"),
+    ("Rectangular", "Hollow Sections", "rectangular", "IS 4923", "40x20-400x200 mm", "2-12 mm", "1.3-110 kg/m", "MT"),
+
+    ("Angles", "Structural Steel", "angles", "IS 2062", "25x25-100x100 mm", "3-10 mm", "1.1-14.9 kg/m", "MT"),
+    ("Channels", "Structural Steel", "channels", "IS 2062", "75-300 mm", "-", "7.1-46 kg/m", "MT"),
+    ("Beams", "Structural Steel", "beams", "IS 2062", "100-600 mm", "-", "11.5-122 kg/m", "MT"),
+    ("Flats", "Structural Steel", "flats", "IS 2062", "20x5-200x25 mm", "5-25 mm", "0.8-39 kg/m", "MT"),
+    ("Plates", "Structural Steel", "plates", "IS 2062 E350", "1500x6000 mm", "10-100 mm", "-", "MT"),
+    ("Sheets", "Structural Steel", "sheets", "IS 2062 E250", "1250x2500 mm", "2-12 mm", "-", "MT"),
+    ("Other structural products", "Structural Steel", "other-structural-products", "IS 2062", "As per drawing", "-", "-", "MT"),
+]
+
 def seed():
-    if db.users.count_documents({}): return
-    for n, g, s, t, w in [("TMT Bar Fe500D", "Fe500D", "8-32 mm", "-", "0.39-6.31 kg/m"), ("ERW Steel Pipe", "IS 1161", '1/2"-6"', "2-6 mm", "1.2-20 kg/m"),
-        ("MS Sheet", "IS 2062 E250", "1250x2500 mm", "2-12 mm", "-"), ("HR Coil", "IS 10748", "1250 mm", "1.6-12 mm", "-"), ("CR Coil", "IS 513 CR2", "1000 mm", "0.4-3 mm", "-"),
-        ("MS Angle", "IS 2062", "25x25-100x100", "3-10 mm", "1.1-14.9 kg/m"), ("MS Channel", "IS 2062", "75-300 mm", "-", "7.1-46 kg/m"), ("I Beam (ISMB)", "IS 2062", "100-600 mm", "-", "11.5-122 kg/m"), ("MS Plate", "IS 2062 E350", "1500x6000 mm", "10-100 mm", "-")]:
-        cat = {"TMT Bar Fe500D": "TMT Bars", "ERW Steel Pipe": "Steel Pipes", "MS Sheet": "MS Sheets", "HR Coil": "HR Coils", "CR Coil": "CR Coils", "MS Angle": "Angles", "MS Channel": "Channels", "I Beam (ISMB)": "Beams", "MS Plate": "Plates"}[n]
-        if not db.categories.find_one({"slug": slug(cat)}): db.categories.insert_one(dict(name=cat, slug=slug(cat)))
-        db.products.insert_one(dict(name=n, category=cat, cat=slug(cat), grade=g, size=s, thickness=t, weight=w, stock=100.0, unit="MT"))
-    db.users.insert_one(dict(name="Admin", email="admin@bharatsteel.in", pw=generate_password_hash("admin12345"), role="admin", verified=True))
-
-def seed_more():
-    rows = [
-        ("MS ERW Pipes", "Steel Pipes", "IS 1239 / IS 3589", '1/2"-8"', "2-8 mm", "1.2-28 kg/m", "MT"),
-        ("GI Pipes", "Steel Pipes", "IS 1239 Part 1", '1/2"-6"', "2-6 mm", "1.2-20 kg/m", "MT"),
-        ("GP Pipes", "Steel Pipes", "IS 4736", '1/2"-6"', "1.6-5 mm", "1-16 kg/m", "MT"),
-        ("Seamless Pipes", "Steel Pipes", "IS 1978 / API 5L", '1/2"-24"', "3-40 mm", "1.5-250 kg/m", "MT"),
-        ("Spiral Welded Pipes", "Steel Pipes", "IS 3589", "200-3000 mm", "4-20 mm", "20-800 kg/m", "MT"),
-        ("Fire Fighting Pipes", "Steel Pipes", "IS 3589 / IS 1239 Sch 40", '1/2"-12"', "2.5-10 mm", "1.2-60 kg/m", "MT"),
-
-        ("Grooved Elbows", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.4-15 kg", "PCS"),
-        ("Grooved Tees", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.5-18 kg", "PCS"),
-        ("Grooved Couplings", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.3-10 kg", "PCS"),
-        ("Grooved Flanges", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.5-12 kg", "PCS"),
-        ("Grooved Reducers", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.4-14 kg", "PCS"),
-        ("Other Fire Fighting Fittings", "Fire Fighting Fittings", "UL/FM Ductile Iron", '1"-12"', "-", "0.3-15 kg", "PCS"),
-
-        ("Round Hollow Sections", "Hollow Sections", "IS 4923", "15-508 mm OD", "2-12 mm", "0.6-120 kg/m", "MT"),
-        ("Square Hollow Sections", "Hollow Sections", "IS 4923", "20x20-300x300 mm", "2-12 mm", "1.1-100 kg/m", "MT"),
-        ("Rectangular Hollow Sections", "Hollow Sections", "IS 4923", "40x20-400x200 mm", "2-12 mm", "1.3-110 kg/m", "MT"),
-
-        ("MS Flats", "Structural Steel", "IS 2062", "20x5-200x25 mm", "5-25 mm", "0.8-39 kg/m", "MT"),
-        ("Other Structural Products", "Structural Steel", "IS 2062", "As per drawing", "-", "-", "MT"),
-    ]
-    for n, cat, g, s, t, w, u in rows:
+    for n, cat, img, g, s, t, w, u in CATALOG:
         if db.products.find_one({"name": n}): continue
         if not db.categories.find_one({"slug": slug(cat)}): db.categories.insert_one(dict(name=cat, slug=slug(cat)))
-        db.products.insert_one(dict(name=n, category=cat, cat=slug(cat), grade=g, size=s, thickness=t, weight=w, stock=100.0, unit=u))
+        db.products.insert_one(dict(name=n, category=cat, cat=slug(cat), image="/static/products/%s.svg" % img, grade=g, size=s, thickness=t, weight=w, stock=100.0, unit=u))
+    if not db.users.count_documents({}):
+        db.users.insert_one(dict(name="Admin", email="admin@bharatsteel.in", pw=generate_password_hash("admin12345"), role="admin", verified=True))
 seed()
-seed_more()
 if __name__ == "__main__":
     import socket
     port = int(os.getenv("PORT", "5000"))
